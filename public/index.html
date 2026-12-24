@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>overarchitect.ing</title>
+<meta name="description" content="Simple things, made unreasonably complicated.">
+<meta property="og:title" content="overarchitect.ing">
+<meta property="og:description" content="Simple things, made unreasonably complicated.">
+<meta property="og:url" content="https://overarchitect.ing/">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f7f3ea;--card:#fffdf8;--fg:#22201c;--muted:#6a645a;--rule:#cfc5b2;--accent:#a63c17;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1916;--card:#24211d;--fg:#ece6da;--muted:#aaa292;--rule:#4a443a;--accent:#f08a5d;--on:#1b1916}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:1.0625rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:44rem;margin:0 auto;padding:clamp(2rem,8vw,5rem) 1.25rem 3rem}
+h1{margin:0;font-size:clamp(2rem,9vw,3.75rem);line-height:1.05;letter-spacing:-.03em;overflow-wrap:anywhere}
+h1 span{color:var(--accent)}
+.lead{margin:.75rem 0 2rem;color:var(--muted);font-size:1.2rem}
+label{display:block;font-weight:600;margin-bottom:.4rem}
+.ask{display:flex;flex-wrap:wrap;gap:.6rem}
+input{flex:1 1 14rem;min-width:0;padding:.75rem .9rem;font:inherit;color:inherit;background:var(--card);border:1px solid var(--muted);border-radius:8px}
+button{padding:.75rem 1.1rem;font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--on);cursor:pointer}
+button.alt{background:transparent;color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#out{margin-top:2.5rem}
+h2{font-size:1.35rem;line-height:1.3;margin:0 0 1rem;overflow-wrap:anywhere}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:1rem;margin:0 0 2rem;padding:1rem 0;border-block:1px solid var(--rule)}
+dt{font-size:.85rem;color:var(--muted)}
+dd{margin:0;font-size:1.4rem;font-weight:700;font-variant-numeric:tabular-nums}
+ol{list-style:none;margin:0;padding:0}
+li{position:relative;padding:.8rem 1rem;background:var(--card);border:1.5px solid var(--fg);border-radius:6px;margin-bottom:1.9rem}
+li:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-1.75rem;transform:translateX(-50%);line-height:1.6rem;color:var(--muted)}
+li b{display:block}
+li small{font-size:.95rem;color:var(--muted)}
+li.end{border-color:var(--accent);border-width:2.5px}
+li.new{animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(-.6rem)}}
+.more{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.5rem}
+#say{min-height:1.6em;color:var(--muted)}
+footer{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--muted)}
+footer a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){li.new{animation:none}}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 1.6rem}
+.chips button{padding:.35rem .8rem;font-weight:500;font-size:.95rem;background:transparent;color:var(--fg);border-color:var(--rule)}
+input[type=range]{display:block;width:100%;padding:0;margin:.6rem 0 .3rem;border:0;background:none;accent-color:var(--accent)}
+.level{margin:0 0 1.4rem;color:var(--muted);min-height:1.6em}
+#work{min-height:1.6em;margin:1rem 0 0;font-variant-numeric:tabular-nums}
+.code{margin:0 0 .3rem;color:var(--accent);font-weight:600}
+button:disabled{opacity:.55;cursor:default}
+</style>
+</head>
+<body>
+<main>
+  <h1>overarchitect<span>.ing</span></h1>
+  <p class="lead">Simple things, made unreasonably complicated.</p>
+  <form id="f">
+    <label for="need">I just want to…</label>
+    <input id="need" maxlength="60" autocomplete="off" placeholder="make tea" style="width:100%">
+    <div class="chips" id="chips">
+      <button type="button">make tea</button><button type="button">turn on a light</button><button type="button">write a to-do list</button><button type="button">boil an egg</button><button type="button">reply “ok”</button>
+    </div>
+    <label for="how">How complicated should it be?</label>
+    <input id="how" type="range" min="0" max="4" step="1" value="2" aria-describedby="level">
+    <p class="level" id="level"></p>
+    <button id="go">Overarchitect it</button>
+    <p id="work" role="status"></p>
+  </form>
+  <section id="out" hidden>
+    <p class="code" id="code"></p>
+    <h2 id="title" tabindex="-1"></h2>
+    <dl>
+      <div><dt>Moving parts</dt><dd id="boxes"></dd></div>
+      <div><dt>Budget</dt><dd id="cost"></dd></div>
+      <div><dt>Ready by</dt><dd id="live"></dd></div>
+      <div><dt>People involved</dt><dd id="meet"></dd></div>
+    </dl>
+    <ol id="flow"></ol>
+    <div class="more">
+      <button type="button" id="add">Make it worse</button>
+      <button type="button" class="alt" id="simple">Make it simpler</button>
+    </div>
+    <p id="say" role="status"></p>
+  </section>
+  <footer>Overbuilt by <a href="https://adityamane.com">Aditya Mane</a>, who could have just made a normal page.</footer>
+</main>
+<script>
+// {x} becomes whatever the visitor typed.
+const PARTS = [
+  ['Discovery phase', 'Six weeks to find out you want to {x}.'],
+  ['Requirements document', '84 pages. Page 1 says “{x}”. The rest is a glossary.'],
+  ['Feasibility study', 'Conclusion: people have been known to {x}.'],
+  ['Proof of concept', 'It worked, so we threw it away and started again.'],
+  ['Adaptive control panel', '46 buttons. One of them works. It moves.'],
+  ['Backup system', 'Does the same thing, but worse.'],
+  ['Backup for the backup', 'A man named “Plan C”.'],
+  ['Smart sensor', 'Detects whether you still want to {x}. Always says maybe.'],
+  ['Mobile app', 'Required. Needs an update. Needs your location.'],
+  ['Login screen', 'Your password must contain a haiku.'],
+  ['AI assistant', 'Explains, confidently, how to do something else.'],
+  ['Blockchain ledger', 'Permanent proof that you wanted to {x}.'],
+  ['Approval workflow', 'Seven signatures. Two of them are on leave.'],
+  ['Risk register', 'Top risk: somebody simply decides to {x}.'],
+  ['Custom framework', 'We looked at the 40 existing ones and felt nothing.'],
+  ['Universal adapter', 'Connects anything to anything, except this.'],
+  ['Settings page', 'Has its own settings page.'],
+  ['Laser alignment', 'Accurate to 0.0001 mm. We round it up.'],
+  ['Emergency stop', 'Starts a meeting.'],
+  ['Digital twin', 'A perfect 3D model of you not doing it yet.'],
+  ['Dashboard', 'All green. Nobody knows what green means.'],
+  ['Conveyor belt', 'It was on sale.'],
+  ['Training programme', 'Three days, with a certificate and a lanyard.'],
+  ['Rebrand', 'It is no longer “{x}”. It is an experience.'],
+  ['Pulley, marble and candle', 'The only part that has never failed.'],
+  ['Version 2', 'Announced before version 1 worked.']
+];
+const SIMPLER = [
+  ['Simplification layer', 'Hides the complexity by adding some.'],
+  ['Simplicity task force', '14 people, meeting daily.'],
+  ['Minimalist redesign', 'Same parts. More white space.'],
+  ['Simplification layer 2', 'The first one got complicated.'],
+  ['“Lite” edition', 'Includes everything, plus the word “Lite”.']
+];
+const LEVELS = [
+  ['Sensible', 0], ['Thorough. A few extra parts, for safety.', 5], ['Overengineered. The recommended setting.', 9],
+  ['Needs its own building.', 14], ['Please stop.', 20]
+];
+const WORK = ['Validating the validator…', 'Preparing to prepare…', 'Adding a layer…', 'Adding a layer to that layer…', 'Removing the obvious solution…'];
+const WORSE = ['Much better.', 'It was looking a bit useable there.', 'Nobody will question this.', 'This part is only decorative, but critical.',
+  'We’ll need a bigger room.', 'Now it has a manual.', 'The other parts are jealous.', 'You can’t remove this one. We tried.'];
+const A = ['Titan', 'Quantum', 'Phoenix', 'Hyper', 'Colossus', 'Omega'], B = ['Kettle', 'Spoon', 'Falcon', 'Horizon', 'Biscuit', 'Synergy'];
+const $ = id => document.getElementById(id);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let left = [], simple = [], x = '', n = 0, said = 0;
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function box(name, why, cls) {
+  const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('small');
+  b.textContent = name; s.textContent = why.replaceAll('{x}', () => x); li.append(b, s); if (cls) li.className = cls;
+  return li;
+}
+function add(list) {
+  if (!list.length) return false;
+  $('flow').lastElementChild.before(box(...list.pop(), 'new')); n++;
+  $('boxes').textContent = n;
+  $('cost').textContent = '₹' + (n * n * 41999).toLocaleString('en-IN');
+  $('live').textContent = 2027 + Math.floor(n * n / 6);
+  $('meet').textContent = n * 13;
+  return true;
+}
+function level() {
+  if ($('how').value === '0') { $('how').value = 1; $('level').textContent = 'Sensible is out of stock. We’ve set it to Thorough.'; }
+  else $('level').textContent = LEVELS[$('how').value][0];
+}
+function build() {
+  left = shuffle(PARTS); simple = SIMPLER.slice().reverse(); n = 0; said = 0;
+  $('code').textContent = 'Project ' + pick(A) + ' ' + pick(B);
+  $('title').textContent = 'A complete solution to “' + x + '”';
+  $('flow').replaceChildren(box('You', 'Just wanted to {x}.'), box('Alternative considered: just ' + x, 'Rejected. It would have worked.', 'end'));
+  for (let i = 0; i < LEVELS[$('how').value][1]; i++) add(left);
+  $('say').textContent = ''; $('work').textContent = ''; $('go').disabled = $('add').disabled = $('simple').disabled = false;
+  $('out').hidden = false;
+  $('title').focus({preventScroll: true});
+  $('out').scrollIntoView({behavior: calm ? 'auto' : 'smooth'});
+}
+$('how').addEventListener('input', level); level();
+$('chips').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') $('need').value = e.target.textContent; });
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  x = $('need').value.trim().replace(/[.!?]+$/, '') || 'make tea';
+  $('go').disabled = true;
+  WORK.forEach((w, i) => setTimeout(() => { $('work').textContent = (i * 20 + 19) + '.0003%  ' + w; }, i * 450));
+  setTimeout(build, WORK.length * 450);
+});
+$('add').addEventListener('click', () => {
+  if (add(left)) $('say').textContent = WORSE[said++ % WORSE.length];
+  if (!left.length) { $('add').disabled = true; $('say').textContent = 'That’s every part we have. Phase 2 will invent more.'; }
+});
+$('simple').addEventListener('click', () => {
+  if (add(simple)) $('say').textContent = 'Simplified. It now has ' + n + ' parts.';
+  if (!simple.length) { $('simple').disabled = true; $('say').textContent = 'It can’t get any simpler than ' + n + ' parts.'; }
+});
+</script>
+</body>
+</html>

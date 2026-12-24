@@ -1,0 +1,9 @@
+// Cloudflare settings for overarchitect.ing. A static page: no build step.
+{
+  "name": "overarchitect",
+  "compatibility_date": "2026-12-24",
+  "assets": { "directory": "./public" },
+  "routes": [{ "pattern": "overarchitect.ing", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}
