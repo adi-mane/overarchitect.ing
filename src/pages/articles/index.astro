@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Facade from '../../components/Facade.astro';
+import { doors } from '../../data/requests';
+import { list as get, overkill } from '../../data/list';
+const list = await get();
+const rows = list.map((a) => ({ id: a.id, t: a.data.title, o: overkill(a.data.overkill), p: a.data.payoff, v: a.data.verdict }));
+const X = (o: number) => 44 + o * 16.6, Y = (p: number) => 456 - p * 38;
+---
+<Base title="The Index. overarchitect.ing" description="Five true stories, placed by how far they went and whether it was worth it.">
+  <Facade news="Five true stories, in order of nothing in particular." remark="The empty corner is where nobody goes on purpose.">
+    <h1>The Index</h1>
+    <p class="goal">Five things, placed by how far they went and whether it was worth it.</p>
+    <figure class="fig plot"><svg viewBox="0 0 480 520" role="group" aria-label="Chart with Overkill across and Payoff upwards. The Lock scores 6 and 10. The Clock scores 20 and 8. The Airport scores 23 and 4, the Typesetter 21 and 3, and the Shelter 20 and 2.">
+      <path class="axis" d="M44 60V456H468"/><path class="hair-l" d="M44 266H468M251.500 60V456"/>
+      <text class="ax" x="44" y="34">Payoff</text><text class="ax" x="468" y="506" text-anchor="end">Overkill</text>
+      {[0, 5, 10].map((v) => <text class="ax" x="34" y={Y(v) + 7} text-anchor="end">{v}</text>)}{[[0, 44], [12.5, 251.5], [25, 459]].map(([v, x]) => <text class="ax" x={x} y="482" text-anchor="middle">{v}</text>)}
+      <text class="zone" x="56" y="254">Masterstroke</text><text class="zone" x="262" y="254">Marvel</text><text class="zone" x="56" y="444">Shrug</text><text class="zone" x="262" y="444">Monument</text>
+      {rows.map((r) => { const left = r.id !== 'a-lock-you-can-hold'; return <a href={`/articles/${r.id}/`}><circle cx={X(r.o)} cy={Y(r.p)} r="9"/><text class="pt" x={X(r.o) + (left ? -17 : 17)} y={Y(r.p) + 8} text-anchor={left ? 'end' : 'start'}>{doors[r.id] === 'Type' ? 'Typesetter' : doors[r.id]}</text></a>; })}
+    </svg></figure>
+    <table class="index"><thead><tr><th>Story</th><th>Overkill</th><th>Payoff</th><th>Verdict</th></tr></thead>
+      <tbody>{rows.map((r) => <tr><td><a href={`/articles/${r.id}/`}>{r.t}</a></td><td>{r.o}</td><td>{r.p}</td><td>{r.v}</td></tr>)}</tbody></table>
+    <p class="note">Both scores are explained on the <a href="/about/">about page</a>.</p>
+  </Facade>
+</Base>

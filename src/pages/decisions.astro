@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Facade from '../components/Facade.astro';
+import { requests } from '../data/requests';
+---
+<Base title="The decisions. overarchitect.ing" description="Fifteen reasonable requests, and the record of how each came to be granted. None was refused.">
+  <Facade news="Fifteen requests received. Fifteen granted." remark="I am number six. It says so in writing.">
+    <h1>The decisions</h1>
+    <p class="goal">Every request made of this site was reasonable. They are recorded here so that it is clear nobody did anything wrong.</p>
+    <p>The page began as five links. Fifteen requests are on file. Each was considered by itself, which is how they were all approved. The requests and the people who made them are invented. The page is real.</p>
+    <p class="js-only record-state" id="record-state"></p>
+    <ol class="records">{requests.map((r) => <li id={`r${r.n}`} data-r={r.n}>
+      <h2>{r.part}</h2>
+      <p class="said">{r.who} asked: <i>“{r.ask}”</i></p>
+      <dl><div><dt>Context</dt><dd>{r.context}</dd></div><div><dt>Decision</dt><dd>{r.decision}</dd></div><div><dt>Result</dt><dd>{r.result}</dd></div><div class="inst"><dt>Alternative</dt><dd>{r.instead} Rejected. It would have worked.</dd></div></dl>
+      <p class="js-only"><a class="stand" href={`/?stage=${r.n}#p${r.n}`}>See the building at request {r.n}</a></p></li>)}</ol>
+    <section class="records last"><h2>The sixteenth request</h2><p class="said">Nobody in particular asked: <i>“Could it just be a page with five links?”</i></p>
+      <p>This is the only request that has ever removed anything. It is always available. <a href="/?stage=0">Go back to what worked</a></p></section>
+  </Facade>
+</Base>

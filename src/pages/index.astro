@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Bar from '../components/Bar.astro';
+import { list as get } from '../data/list';
+import Crane from '../components/parts/Crane.astro';
+import Sign from '../components/parts/Sign.astro';
+import Ticker from '../components/parts/Ticker.astro';
+import Signpost from '../components/parts/Signpost.astro';
+import Doors from '../components/parts/Doors.astro';
+import Dashboard from '../components/parts/Dashboard.astro';
+import Settings from '../components/parts/Settings.astro';
+import Archie from '../components/parts/Archie.astro';
+import Tour from '../components/parts/Tour.astro';
+import TourTour from '../components/parts/TourTour.astro';
+import RoofKit from '../components/parts/RoofKit.astro';
+import Lift from '../components/parts/Lift.astro';
+import Consent from '../components/parts/Consent.astro';
+import Backup from '../components/parts/Backup.astro';
+import Committee from '../components/parts/Committee.astro';
+import Strata from '../components/parts/Strata.astro';
+const list = await get();
+---
+<Base home title="overarchitect.ing" description="The simplest thing that works. A page with five links, and fifteen reasonable requests.">
+  <div id="world"><div id="tower">
+    <p class="notice" data-n="1"><a href="#links">Five true stories</a> are in here. One of them: <a href={`/articles/${list[0].id}/`}>{list[0].data.title}</a>.</p>
+    <div class="above"><Crane /><Sign /><Ticker /><Signpost /><Doors list={list} /></div>
+    <div class="middle">
+      <main class="sheet" id="page">
+        <p class="name">overarchitect.ing</p>
+        <h1>The simplest <span class="nb">thing that works<a class="stop" id="stop" href="/articles/a-lock-you-can-hold/" aria-label="Full stop"><span>.</span></a></span></h1>
+        <p class="lead">A page with five links, to five true stories about things that were made harder than they had to be. The last one was not.</p>
+        <ol class="links" id="links">{list.map((a) => <li><a href={`/articles/${a.id}/`}>{a.data.title}</a></li>)}</ol>
+        <p class="ask" id="ask"><span><i>One reasonable request.</i> <span id="ask-say">Could it have a logo?</span></span> <button type="button" data-act="grant">Grant it</button></p>
+        <noscript><p class="ask">Requests need JavaScript. The page does not.</p></noscript>
+        <p class="after" id="after" tabindex="-1" hidden>All the additions have been taken away. The page did not notice. <a href="/articles/a-lock-you-can-hold/">One thing on this list was like this from the start.</a> <button type="button" data-act="grant">Start again</button></p>
+      </main>
+      <div class="plinth" data-n="4" aria-hidden="true"><div><p>This page was laid first.</p></div></div>
+      <div class="wing left"><RoofKit side="left" /><Dashboard /><Settings /></div>
+      <div class="wing right"><RoofKit side="right" /><Archie /><TourTour /><Tour /></div>
+    </div>
+    <div class="below"><Consent /><Backup /><Committee /></div>
+    <Lift />
+  </div><Strata /></div>
+  <footer class="foot"><p>Three more links, added on request: <a href="/articles/">the Index</a>, <a href="/decisions/">the decisions</a>, <a href="/about/">about</a>.</p><p>Overbuilt by <a href="https://adityamane.com">Aditya Mane</a>, who could have just made a normal page.</p></footer>
+  <Bar />
+</Base>

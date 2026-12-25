@@ -1,0 +1,34 @@
+---
+// The shaft is drawn to scale: 500 feet is 600 units, 12 feet is 14.4. Only the height of the weight (about 100 ft) is given by the source.
+const marks: [number, string, string][] = [[70, 'Cupola', '12 feet, sapphire top'], [170, 'Dials', 'wrong until wound'], [290, 'Bells', '3.5 million sequences'], [400, 'Gears', 'some over 8 feet'], [500, 'Winder', 'two or three people'], [566, 'Weight', '10,000 pounds'], [676, 'You', 'after a day on foot']];
+const at: Record<string, number> = { Cupola: 70, Dials: 354, Bells: 410, Gears: 466, Winder: 522, Weight: 578, You: 634 };
+---
+<figure class="fig" id="fig-clock">
+  <svg viewBox="0 0 640 930" role="img" aria-label="A section through a mountain, showing a narrow shaft 500 feet tall with the parts of the clock marked, beside a dial showing a five-digit year">
+    <defs><pattern id="rk" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)"><path d="M0 7H14" stroke="currentColor" stroke-width=".8"/></pattern></defs>
+    <path class="f-hill" d="M0 330 70 250 118 262 190 150 236 160 300 74 330 78 392 190 430 180 500 300 552 290 640 400V730H0Z" fill="url(#rk)"/>
+    <path class="f-line" d="M0 330 70 250 118 262 190 150 236 160 300 74 330 78 392 190 430 180 500 300 552 290 640 400"/>
+    <path class="f-room" d="M307.800 78H322.200V680H307.800ZM0 666H322V680H0Z"/>
+    <path class="f-box" d="M352 330H628V640H352Z"/>
+    <g class="works"><path d="M303 78A12 12 0 0 1 327 78Z" fill="currentColor"/><path d="M309 170H321M309 176H321" class="f-line"/><path d="M310 280H320V300H310ZM310 304H320V312H310Z" fill="currentColor"/><path d="M310 392H320V396H310ZM310 402H320V406H310ZM310 412H320V416H310Z" fill="currentColor"/><path d="M309 500H321" class="f-line"/><rect x="311" y="560" width="8" height="12" rx="4" fill="currentColor"/><path d="M315 500V560" class="f-thin"/><rect x="290" y="673.300" width="2.400" height="6.700" fill="var(--red)"/></g>
+    {marks.map(([y, t, s]) => { const l = at[t]; return <g><path class="f-label" d={`M6 ${l - 25}H250V${l + 29}H6Z`}/><path class="f-thin2" d={t === 'You' ? `M291 670 266 ${l}H252` : `M304 ${y}L268 ${l}H252`}/><text x="244" y={l - 1} text-anchor="end" class="f-t">{t}</text><text x="244" y={l + 23} text-anchor="end" class="f-s">{s}</text></g>; })}
+    <g transform="translate(490 470)"><circle r="112" class="f-ring"/><g id="ck-a">{Array.from({ length: 60 }, (_, i) => <path class="f-line" d={`M0 -110V${i % 5 ? -102 : -94}`} transform={`rotate(${i * 6})`}/>)}</g><circle r="86" class="f-thin2"/><g id="ck-b"><circle cy="-74" r="7" fill="currentColor"/><path class="f-thin2" d="M0 -67V-38"/></g><rect x="-72" y="-29" width="144" height="58" class="f-room"/><text id="ck-y" y="14" text-anchor="middle" class="f-year">02026</text></g>
+    <text x="490" y="622" text-anchor="middle" class="f-s" id="ck-d">0 days from now</text>
+    <g class="details"><g transform="translate(106 812)"><circle r="74" class="f-ring"/><g id="ck-g1"><path class="f-room2" fill-rule="evenodd" d={Array.from({ length: 6 }, (_, i) => { const p = (r: number, d: number) => { const a = ((i * 60 + d) * Math.PI) / 180; return `${(r * Math.cos(a)).toFixed(1)} ${(r * Math.sin(a)).toFixed(1)}`; }; return `${i ? 'L' : 'M'}${p(52, 5)}Q${p(36, 30)} ${p(52, 55)}L${p(22, 57)}L${p(22, 63)}`; }).join('') + 'Z'}/><circle r="8" fill="var(--paper)"/></g></g>
+      <g transform="translate(320 812)"><circle r="74" class="f-ring"/><g id="ck-g2">{Array.from({ length: 8 }, (_, i) => <path class="f-line" d="M0 0V-58" transform={`rotate(${i * 45})`}/>)}<circle r="58" class="f-thin2"/><circle r="26" class="f-body"/><circle r="6" fill="currentColor"/></g></g>
+      <g transform="translate(534 812)"><circle r="74" class="f-ring"/><path class="f-line" d="M0 -74V-40"/><path class="f-room2" d="M-12 -44H12V-34C40 -26 40 48 0 52C-40 48 -40 -26 -12 -34Z"/><path d="M-22 -4H22M-26 16H26" stroke="var(--paper)" stroke-width="3"/></g>
+      <text x="106" y="914" text-anchor="middle" class="f-s">bell wheel</text><text x="320" y="914" text-anchor="middle" class="f-s">winder</text><text x="534" y="914" text-anchor="middle" class="f-s">weight</text></g>
+  </svg>
+  <div class="ctl js-only"><label for="ck">Wait, supposing that it runs as designed</label><input type="range" id="ck" min="0" max="100" step="1" value="0" /><p role="status" id="ck-say"><b>Now.</b> Nobody has wound it, so the dial is not to be relied upon.</p></div>
+  <figcaption>The <a href="https://longnow.org/clock/">shaft and its parts</a> are as the foundation describes them. The shaft is drawn to scale, and so are you, in red at the foot. The order of the parts is correct, their heights are approximate, and the three details below are sketches, enlarged.</figcaption>
+</figure>
+<script>
+  const r = document.getElementById('ck') as HTMLInputElement, $ = (i: string) => document.getElementById(i)!;
+  r.oninput = () => {
+    const v = +r.value, y = v === 0 ? 0 : v === 100 ? 10000 : Math.max(1, Math.round(10 ** (v / 25)));
+    $('ck-y').textContent = String(2026 + y).padStart(5, '0'); $('ck-d').textContent = `${Math.round(y * 365.2425).toLocaleString('en-GB')} days from now`;
+    $('ck-a').style.transform = `rotate(${v * 3.6}deg)`; $('ck-b').style.transform = `rotate(${v * 14.4}deg)`; $('ck-g1').style.transform = `rotate(${v * 6}deg)`; $('ck-g2').style.transform = `rotate(${v * -3}deg)`;
+    const t = v === 0 ? 'Nobody has wound it, so the dial is not to be relied upon.' : y < 80 ? 'The clock has not noticed.' : y < 500 ? 'Everybody who built it would be gone. By design, it would still be ticking.' : y < 2000 ? 'By now it would need visitors. It is designed for 500 years without any.' : y < 8000 ? 'There should be no difficulty with the calendar.' : y < 10000 ? 'It would have passed the year 9999 without a meeting.' : 'The end of the design. The bells would not have repeated themselves.';
+    $('ck-say').innerHTML = `<b>${v === 0 ? 'Now' : y.toLocaleString('en-GB') + (y === 1 ? ' year' : ' years')}.</b> ${t}`;
+  };
+</script>

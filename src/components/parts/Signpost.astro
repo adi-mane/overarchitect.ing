@@ -1,0 +1,19 @@
+---
+// board: label, target, side, slot, colour, stage it first applies to. The pole was put up with room for more.
+const boards = [
+  ['The committee', '#p14', 1, 0, 'w', 14], ['The settings', '#p10', -1, 1, 'b', 10], ['Archie', '#p6', 1, 2, 'r', 6],
+  ['This signpost', '#p5', -1, 3, 'w', 5], ['The dashboard', '#p4', 1, 4, 'g', 5], ['The menu', '#p2', -1, 5, 'p', 5], ['The links', '#links', 1, 6, 'y', 5],
+] as const;
+---
+<nav class="part signpost" data-n="5" id="p5" aria-label="Menu for the menus">
+  <i class="col l" aria-hidden="true"></i><i class="col r" aria-hidden="true"></i>
+  <svg class="art" viewBox="0 0 640 476">
+    {[[14, 15, 22], [10, 13, 82], [5, 9, 142]].map(([a, b, y]) => <g class={`pole from${a}`}><path class="k w" d={`M308 ${y}H332V462H308Z`}/><circle class="k r" cx="320" cy={y - 6} r="12"/></g>)}<path class="k y" d="M262 462H378V476H262Z"/>
+    {boards.map(([t, to, side, slot, c, n], i) => { const y = 36 + slot * 60; return (
+      <a href={to} data-n={n} class="board" style={`--t:${side * (i % 3 - 1) * 1.6}deg`}>
+        <path class={`k ${c}`} d={side > 0 ? `M284 ${y}H574L606 ${y + 25}L574 ${y + 50}H284Z` : `M356 ${y}H66L34 ${y + 25}L66 ${y + 50}H356Z`}/>
+        <circle class="k w" cx="320" cy={y + 25} r="6"/>
+        <text class={`sg ${c === 'b' ? 'onb' : c === 'g' ? 'ong' : ''}`} x={side > 0 ? 458 : 182} y={y + 35} text-anchor="middle" font-size="30">{t}</text>
+      </a>); })}
+  </svg>
+</nav>

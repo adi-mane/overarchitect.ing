@@ -1,0 +1,30 @@
+---
+// Plan from above. Doors come out of the wall sideways. Drawn at hour nought.
+const doors = [[70, 78], [610, 78], [70, 286], [610, 286]];
+---
+<figure class="fig" id="fig-sonn">
+  <svg viewBox="0 0 700 420" role="img" aria-label="Plan of two road tunnels side by side, with a heavy door in the wall at each end of each tunnel">
+    <defs><pattern id="rock" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 8H16" stroke="currentColor" stroke-width="1.200"/></pattern></defs>
+    <path class="f-rock" d="M30 6H670V414H30Z" fill="url(#rock)"/>
+    <path class="f-room" d="M0 78H700V140H0ZM0 286H700V348H0Z"/>
+    {doors.map(([x, y]) => <path class="f-room" d={y === 78 ? `M${x - 5} 10H${x + 31}V80H${x - 5}Z` : `M${x - 5} 346H${x + 31}V416H${x - 5}Z`}/>)}
+    <path class="f-dash" d="M0 109H700M0 317H700"/>
+    <path class="f-room" d="M196 140V156H226V140M474 270V286H504V270"/><path class="f-room" d="M112 156H588V270H112Z"/><path class="f-thin2" d="M262 156V270M396 156V270M492 156V270"/>
+    <text x="187" y="223" text-anchor="middle" class="f-l">hospital</text><text x="329" y="223" text-anchor="middle" class="f-l">canteen</text><text x="444" y="223" text-anchor="middle" class="f-l">radio</text><text x="540" y="223" text-anchor="middle" class="f-l">cells</text>
+    <path class="f-label" d="M126 16H420V58H126Z"/><text x="136" y="47" class="f-l">a door, 350 tonnes</text><path class="f-thin2" d="M126 38H96"/>
+    <g class="cars">{[0, 1, 2].map((i) => <path class="car" style={`--i:${i}`} d="M0 118h30v14h-30zM5 121h8v8h-8z"/>)}</g>
+    <g class="cars back">{[0, 1, 2].map((i) => <path class="car" style={`--i:${i}`} d="M700 296h30v14h-30zM717 299h8v8h-8z"/>)}</g>
+    {doors.map(([x, y]) => <rect class="door" data-dir={y === 78 ? 1 : -1} x={x} y={y === 78 ? 16 : 348} width="26" height="62"/>)}
+    {doors.map(([x, y]) => <path class="f-arrow" d={y === 78 ? `M${x + 44} 86V112M${x + 37} 104 ${x + 44} 114 ${x + 51} 104` : `M${x + 44} 340V314M${x + 37} 322 ${x + 44} 312 ${x + 51} 322`}/>)}
+  </svg>
+  <div class="ctl js-only"><label for="sonn">Hours since the warning</label><input type="range" id="sonn" min="0" max="24" step="1" value="0" /><p role="status" id="sonn-say"><b>Hour 0.</b> The motorway is open.</p></div>
+  <figcaption>Plan, not to scale. Four doors, of <a href="https://en.wikipedia.org/wiki/Sonnenberg_Tunnel">350 tonnes</a> each. They are drawn as closing at an even rate. The sources give only the total, <a href="https://en.wikipedia.org/wiki/Sonnenberg_Tunnel">24 hours</a>.</figcaption>
+</figure>
+<script>
+  const f = document.getElementById('fig-sonn')!, r = document.getElementById('sonn') as HTMLInputElement, say = document.getElementById('sonn-say')!;
+  r.oninput = () => {
+    const h = +r.value; f.classList.toggle('shut', h > 0);
+    f.querySelectorAll<SVGRectElement>('.door').forEach((d) => { d.style.transform = `translateY(${(h / 24) * 62 * +d.dataset.dir!}px)`; });
+    say.innerHTML = `<b>Hour ${h}.</b> ` + (h === 0 ? 'The motorway is open.' : h === 24 ? 'The doors are shut. You may begin the war.' : h > 20 ? 'Nearly shut. This is the same as open.' : h > 11 ? 'More shut than not. It is not yet a shelter.' : 'The traffic has stopped. So has everything else.');
+  };
+</script>

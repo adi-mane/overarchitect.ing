@@ -1,0 +1,37 @@
+<figure class="fig" id="fig-ber">
+  <div class="flap" role="img" aria-label="An airport board. The flight is called Opening. The date is 30 October 2011.">
+    <div class="flap-h" aria-hidden="true"><span>Flight</span><span>Date</span><span>Remarks</span></div>
+    <div class="flap-r" aria-hidden="true"><span>Opening</span><span class="cells" id="ber-date">{[...'30 OCT 2011'].map((c) => <i>{c}</i>)}</span><span id="ber-note">On time</span></div>
+  </div>
+  <div class="ctl js-only"><button type="button" id="ber-go">Announce a new date</button><p role="status" id="ber-say">Date 1. The first of several.</p></div>
+  <svg viewBox="0 0 700 446" role="img" aria-label="Section through an airport terminal. A suitcase is on fire. The smoke rises to the ceiling, is drawn along it into a large duct, taken down through the basement and, in this sketch, let out at the side.">
+    <defs><pattern id="soil" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 7H14" stroke="currentColor" stroke-width="1"/></pattern></defs>
+    <path d="M0 274H700V446H0Z" fill="url(#soil)"/><path class="f-room" d="M44 274H590V412H44Z"/>
+    <path class="f-line" d="M0 274H44M590 274H700"/><path class="f-room" d="M56 100H578V274H56Z"/>
+    <path class="f-room2" d="M30 82H146V100H30ZM262 82H604V100H262Z"/><path class="f-room2 hatch" d="M146 82H262V100H146Z"/>
+    <path class="f-thin2" d="M300 100V160M352 100V160"/><path class="f-room2" d="M286 160H366V190H286Z"/><text x="326" y="213" text-anchor="middle" class="f-s">no flights</text>
+    <path class="f-body" d="M330 236H440V274H330ZM352 236V222H376V236M396 236V222H420V236"/><path class="f-thin2" d="M76 274V252H106V274M106 252V238M116 274V252H146V274M146 252V238"/>
+    <path class="f-pipe" d="M452 132H520V346H650V236"/><path class="f-pipe in" d="M446 132H520V346H650V230"/><path class="f-thin2" d="M492 186H548M492 226H548M564 318V374M604 318V374M622 292H678"/>
+    <circle class="f-ring" cx="520" cy="346" r="22"/><path class="f-body" d="M520 346 508 328H524ZM520 346 538 334V350ZM520 346 532 364H516ZM520 346 502 358V342Z"/>
+    <path class="f-body" d="M182 252H226V274H182ZM196 252V244H212V252"/><path class="fire" d="M204 250q-26 -14 -12 -44q6 12 12 14q-4 -22 10 -36q0 18 12 30q10 22 -8 36z"/>
+    <g class="made-g"><path class="made" d="M204 176V134H520V318M546 346H650V236"/><path class="tip" d="M330 124 350 134 330 144ZM510 250 520 272 530 250ZM592 336 612 346 592 356ZM640 240 650 218 660 240Z"/></g>
+    <g class="roofout"><path d="M192 176q-14 -22 0 -44t0 -44t0 -44"/><path d="M208 176q-14 -22 0 -44t0 -44t0 -60"/><path d="M224 176q-14 -22 0 -44t0 -44t0 -44"/><path class="tip" d="M194 26 208 4 222 26Z"/></g>
+    <text x="68" y="334" class="f-t">nothing is on fire</text><text x="68" y="370" class="f-t">in the basement</text>
+  </svg>
+  <div class="ctl js-only"><button type="button" id="ber-smoke" aria-pressed="false">Ask the smoke</button><p role="status" id="ber-smoke-say">As designed. The smoke rises to the ceiling, and is then taken downstairs.</p></div>
+  <figcaption>Dates as given in <a href="https://en.wikipedia.org/wiki/Construction_of_Berlin_Brandenburg_Airport">the history of the project</a>. The section is a sketch. The outlet at the side is our guess: the source does not say where the smoke came out.</figcaption>
+</figure>
+<script>
+  const $ = (i: string) => document.getElementById(i)!;
+  const dates = [['30 OCT 2011', 'On time', 'Date 1. The first of several.'], ['03 JUN 2012', 'Cancelled', 'Date 2. Withdrawn 26 days before.'], ['17 MAR 2013', 'Delayed', 'Date 3. The technical director was replaced.'], ['27 OCT 2013', 'Delayed', 'Date 4. Withdrawn in January 2013.'], ['   2014    ', 'Not before', 'No date. Not before 2014.'], ['   2017    ', 'Unlikely', 'The board insisted on 2017.'], ['   2018    ', 'Or 2019', 'By now the screens had worn out.'], ['31 OCT 2020', 'Landed', 'Opened. Nine years and a day after the first date.']];
+  let k = 0; const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, AB = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  $('ber-go').onclick = () => {
+    k = (k + 1) % dates.length; const [d, n, s] = dates[k]; const run = k;
+    [...$('ber-date').children].forEach((c, i) => { const to = d[i]; if (c.textContent === to) return; if (calm) { c.textContent = to; return; }
+      let t = 4 + i; const go = () => { if (run !== k) return; c.classList.toggle('t'); c.textContent = t-- > 0 ? AB[Math.floor(Math.random() * AB.length)] : to; if (t >= 0) setTimeout(go, 55); }; go(); });
+    $('ber-note').textContent = n; $('ber-say').textContent = s; $('fig-ber').querySelector('.flap')!.setAttribute('aria-label', `An airport board. Opening. ${d.trim()}. ${n}.`);
+    $('ber-go').textContent = k === dates.length - 1 ? 'Start again from 2011' : 'Announce a new date';
+  };
+  $('ber-smoke').onclick = () => { const on = $('fig-ber').classList.toggle('asked'); $('ber-smoke').setAttribute('aria-pressed', String(on));
+    $('ber-smoke').textContent = on ? 'Return to the design' : 'Ask the smoke'; $('ber-smoke-say').textContent = on ? 'The smoke would like to use the roof.' : 'As designed. The smoke rises to the ceiling, and is then taken downstairs.'; };
+</script>

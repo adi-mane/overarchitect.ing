@@ -1,0 +1,38 @@
+---
+// The slim building that follows the reader into every other page. The sheet inside it never changes.
+import { list as get, overkill } from '../data/list';
+import { doors } from '../data/requests';
+import Art from './parts/ArchieArt.astro';
+import Committee from './parts/Committee.astro';
+import Consent from './parts/Consent.astro';
+import Strata from './parts/Strata.astro';
+const { article, toc = [], remark = 'This page is also load-bearing.', news = 'This is a true story. It was true before the sign went up.' } = Astro.props;
+const list = await get();
+const c = ['b', 'y', 'g', 'r', 'w'];
+const d = article?.data;
+---
+<div id="slim">
+  <header class="roof">
+    <a class="f-sign" data-n="1" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><circle class="k p" cx="20" cy="20" r="18"/><path class="k w" d="M11 8H24L30 14V32H11Z"/><path class="ln3" d="M15 18H26M15 22H26M15 26H23"/></svg><b>overarchitect.ing</b><i class="bulbs" aria-hidden="true"></i></a>
+    <div class="f-news" data-n="9"><p>{news}</p></div>
+    <nav class="f-doors" data-n="2" aria-label="Menu">{list.map((a, i) => <a class={c[i]} href={`/articles/${a.id}/`} aria-current={a.id === article?.id ? 'page' : undefined}>{doors[a.id]}</a>)}</nav>
+    <div class="f-ctl"><p class="f-meta" data-n="5">Menus: <a href="/">the links</a>, <a href="/#p2">the menu</a>, <a href="/#p5">the signpost</a>.</p>
+    <p class="f-size" data-n="10">Letters: <button type="button" data-size="-1">Smaller</button> <button type="button" data-size="0">As designed</button> <button type="button" data-size="1">Larger</button></p></div>
+  </header>
+  <div class="mid">
+    <main class="sheet" id="page">
+      <div class="top"><a href="/">overarchitect.ing</a>
+        <button type="button" class="ask0" data-act="grant">One reasonable request</button></div>
+      <p class="permit"><span class="permit-say"></span> <button type="button" data-act="grant" class="permit-grant">Grant it</button> <button type="button" data-act="back">Read it plain</button></p>
+      <slot />
+    </main>
+    <div class="side left"><div class="stick">
+      <section class="s-dash" data-n="4" aria-label="Dashboard"><h2>How it is doing</h2>{d ? <><p>Overkill <b>{overkill(d.overkill)}</b> of 25</p><i class="meter"><i class="r" style={`width:${overkill(d.overkill) * 4}%`}></i></i><p>Payoff <b>{d.payoff}</b> of 10</p><i class="meter"><i class="y" style={`width:${d.payoff * 10}%`}></i></i><p>Words added by the dashboard <b>17</b></p></> : <p>Links on the front page <b>5</b>. Links expected <b>5</b>.</p>}</section>
+      {toc.length > 0 && <nav class="s-tour" data-n="7" aria-label="Tour of this article"><h2>The tour</h2><ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol><p data-n="8">Tour of the tour: it is directly above this line.</p></nav>}
+    </div></div>
+    <div class="side right"><div class="stick"><section class="s-archie" data-n="6" aria-label="Archie"><p class="bubble">{remark}</p><Art /></section></div></div>
+    <div class="s-lift" data-n="11" aria-hidden="true"><i></i></div>
+  </div>
+  <div class="base"><Committee /><Consent /><p class="f-spare part" data-n="13">A spare of this page is kept on the front page, inside the spare of the front page.</p><p class="f-simple part" data-n="15"><b>SIMPLICITY</b> has been delivered to this page and is being unpacked.</p><Strata /></div>
+</div>
+<footer class="foot"><p>Overbuilt by <a href="https://adityamane.com">Aditya Mane</a>, who could have just made a normal page.</p><p><a href="/">The five links</a>, <a href="/articles/">the Index</a>, <a href="/decisions/">the decisions</a>, <a href="/about/">about</a>, <a href="/rss.xml">feed</a>.</p></footer>

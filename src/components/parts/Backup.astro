@@ -1,0 +1,17 @@
+---
+const sheet = (d: number): string => d === 0 ? '' : `<path class="k w" d="M0 0H400V520H0Z"/><text x="36" y="82" class="ser" font-size="50">The simplest</text><text x="36" y="132" class="ser" font-size="50">thing that works</text><circle cx="${346}" cy="128" r="6"/>
+<path class="ln" d="M36 186H330M36 222H290M36 258H340M36 294H190M36 330H180M36 366H170"/><g transform="translate(212 284) rotate(${d % 2 ? 5 : -5}) scale(.4)">${sheet(d - 1)}</g>`;
+const post = (x: number) => `M${x} 0V470`;
+---
+<section class="part backup" data-n="13" id="p13" aria-label="Backup">
+  <svg class="scaf" viewBox="0 0 760 470" role="img" aria-label="Scaffolding holding a smaller copy of the page. The copy contains a smaller copy, and so on.">
+    <g class="wire"><path d={[30, 170, 590, 730].map(post).join('')}/><path d="M14 40H746M14 200H186M574 200H746M30 40 170 200M170 40 30 200M590 40 730 200M730 40 590 200M30 200 170 400M170 200 30 400M590 200 730 400M730 200 590 400"/></g>
+    {[30, 170, 590, 730].map((x) => [40, 200].map((y) => <circle class="k y" cx={x} cy={y} r="8"/>))}
+    <path class="k y" d="M10 398H750V420H10Z"/><path class="ln3" d="M80 398V420M210 398V420M340 398V420M470 398V420M600 398V420M690 398V420"/>
+    <path class="k y" d="M10 0H750V22H10Z"/><path class="ln3" d="M80 0V22M210 0V22M340 0V22M470 0V22M600 0V22M690 0V22"/>
+    <g class="copy"><g transform="translate(236 26) rotate(-1.200) scale(.715)" set:html={sheet(6)}></g></g>
+    <path class="k r" d="M620 398V352H690V398ZM640 352V340H670V352"/><path class="k w" d="M60 398V368H110V398Z"/>
+  </svg>
+  <div class="words"><h2>The spare</h2><p>A complete copy of the page, in case of the page. The building now rests on it.</p>
+    <button type="button" id="restore">Restore from the spare</button><p id="restore-say" role="status">Last tested: never.</p></div>
+</section>

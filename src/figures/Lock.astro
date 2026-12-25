@@ -1,0 +1,42 @@
+---
+const machine = (x: number) => `M${x - 34} 214V74Q${x - 34} 62 ${x - 22} 62H${x + 22}Q${x + 34} 62 ${x + 34} 74V214Z`;
+---
+<figure class="fig" id="fig-lock">
+  <svg viewBox="0 0 700 340" role="img" aria-label="Two stations joined by one track. Each has a machine holding three balls, and a train waiting beside it. A sign on the wire between them says that the line is free.">
+    <path class="f-thin" stroke-dasharray="3 7" d="M108 40H592"/>
+    {[74, 626].map((x, i) => <g class={`mach m${i}`}><path class="f-thin" d={`M${x} 56V40H${i ? 592 : 108}`}/><path class="f-body" d={machine(x)}/><path class="f-slot" d={`M${x - 14} 78A14 14 0 0 1 ${x + 14} 78V170H${x - 14}Z`}/>
+      {[0, 1, 2, 3, 4].map((n) => <g class="b" data-n0={n} style={n < 3 ? undefined : 'opacity:0'}><circle cx={x} cy={159 - n * 21} r="9.5"/><path class="gr" d={`M${x - 8} ${156 - n * 21}q8 5 16 0`}/></g>)}
+      <path class="f-body" d={`M${x - 18} 184H${x + 18}V200H${x - 18}Z`}/><path class="bar" d={`M${x - 28} 192H${x + 28}`}/></g>)}
+    <g class="lamp-g"><path class="f-body" d="M262 22H438V60H262Z"/><text x="350" y="50" text-anchor="middle" class="f-l" id="lock-lamp">free</text></g>
+    <path class="f-rail" d="M20 286H680"/><path class="f-rail" d="M20 262H190L230 286M470 286 510 262H680"/><path class="f-ties" d="M24 293H680"/>
+    <text x="350" y="327" text-anchor="middle" class="f-s">one track</text>
+    <text x="74" y="327" text-anchor="middle" class="f-t">A: <tspan class="num">3</tspan> balls</text><text x="626" y="327" text-anchor="middle" class="f-t">B: <tspan class="num">3</tspan> balls</text>
+    {[0, 1].map((i) => <g class={`train t${i}`} data-t={i} transform={i ? "translate(568 255) scale(1 1)" : "translate(132 255) scale(-1 1)"}><path d="M-46 0V-26H-14V-40H26V0Z"/><path class="win" d="M-6 -33H18V-18H-6Z"/><circle cx="-32" cy="1" r="6"/><circle cx="-8" cy="1" r="6"/><circle cx="16" cy="1" r="6"/><g class="held"><path class="hoop" d="M6 -40V-48M-12 -62Q-12 -46 6 -46Q24 -46 24 -62"/><circle cx="6" cy="-62" r="13"/><path class="gr" d="M-6 -66q12 7 24 0"/></g></g>)}
+  </svg>
+  <div class="ctl two-b js-only"><button type="button" data-st="0">Station A asks for a ball</button><button type="button" data-st="1">Station B asks for a ball</button><p role="status" id="lock-say">Several balls. Only one may be out. Try both stations.</p></div>
+  <figcaption>Simplified, and the number of balls is ours. On the real machines a person at the far station must also <a href="https://irfca.org/docs/single-line-block-instr.html">send a long beat</a> before the handle will turn.</figcaption>
+</figure>
+<script>
+  const f = document.getElementById('fig-lock')!, say = document.getElementById('lock-say')!, T = [...f.querySelectorAll<SVGGElement>('.train')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, X = [[132, 262], [568, 262]], L = ['A', 'B'];
+  const at = [0, 1], stock = [3, 3]; let out = false, no = 0;
+  // Two trains can share a station. The line cannot be shared.
+  const spot = (i: number) => { const s = at[i], share = at[0] === at[1]; const [x, y] = X[s]; return share && i === 1 ? [x + (s ? 62 : -62) , y + 0] : [x, y]; };
+  const put = (i: number, x: number, y: number) => { const flip = i === 0 ? -1 : 1; T[i].setAttribute('transform', `translate(${x} ${y - 7}) scale(${flip} 1)`); };
+  const lay = () => [0, 1].forEach((i) => put(i, spot(i)[0], spot(i)[1])); lay();
+  const state = () => {
+    f.classList.toggle('out', out); document.getElementById('lock-lamp')!.textContent = out ? 'locked' : 'free';
+    f.querySelectorAll('.num').forEach((e, s) => (e.textContent = String(stock[s])));
+    [0, 1].forEach((s) => f.querySelectorAll<SVGGElement>(`.m${s} .b`).forEach((b, n) => (b.style.opacity = n < stock[s] ? '1' : '0')));
+  };
+  f.querySelectorAll<HTMLButtonElement>('[data-st]').forEach((b) => b.onclick = () => {
+    const s = +b.dataset.st!;
+    if (out) { no++; say.innerHTML = `<b>Station ${L[s]}: refused.</b> It has ${stock[s]} balls, but one is already out. ${no > 3 ? `It has now been asked ${no} times, and is unmoved.` : no > 1 ? 'The machine does not mind being asked.' : 'There is nothing to discuss.'}`; const m = f.querySelector(`.m${s}`)!; m.classList.remove('nope'); void (m as any).getBoundingClientRect(); m.classList.add('nope'); return; }
+    const i = at.indexOf(s); if (i < 0) { say.innerHTML = `<b>Station ${L[s]}: refused.</b> There is no train here. Both are at the other end, quite safely.`; return; }
+    out = true; stock[s]--; T[i].classList.add('has'); state(); say.innerHTML = `<b>Station ${L[s]} releases one ball.</b> The driver has it, and may go. Now ask at the other station.`;
+    const from = spot(i); at[i] = 1 - s; const to = X[1 - s]; const t0 = performance.now(), D = calm ? 1200 : 5200;
+    const step = (t: number) => { const p = Math.min(1, (t - t0) / D), e = p * p * (3 - 2 * p), x = from[0] + (to[0] - from[0]) * e; if (!calm || p === 1) put(i, x, x > 200 && x < 500 ? 286 : x <= 200 ? 262 + Math.max(0, (x - 190) * 2.4) : 262 + Math.max(0, (510 - x) * 2.4));
+      if (p < 1) requestAnimationFrame(step); else { out = false; stock[1 - s]++; T[i].classList.remove('has'); lay(); state(); say.innerHTML = `<b>Arrived at Station ${L[1 - s]}.</b> The ball has gone into the machine there. Either station may ask again.`; } };
+    requestAnimationFrame(step);
+  });
+</script>
