@@ -1,0 +1,11 @@
+---
+import { doors } from '../../data/requests';
+const { list } = Astro.props;
+const c = ['b', 'y', 'g', 'r', 'w'];
+---
+<nav class="part doors" data-n="2" id="p2" aria-label="Menu">
+  <ul>{list.map((a, i) => <li><a href={`/articles/${a.id}/`}>
+    <svg viewBox="0 0 100 150" aria-hidden="true"><path class="k hole" d="M8 150V50A42 42 0 0 1 92 50V150Z"/><circle class="lamp y" cx="50" cy="66" r="13"/><path class="wl" d="M50 0V53"/>
+      <g class="leaf"><path class={`k ${c[i]}`} d="M8 150V50A42 42 0 0 1 92 50V150Z"/><path class="k n" d="M24 136V94H46V136ZM54 136V94H76V136ZM24 78V52A27 27 0 0 1 46 26V78ZM54 78V26A27 27 0 0 1 76 52V78Z"/><circle class="k y" cx="83" cy="90" r="5"/></g></svg>
+    <span>{doors[a.id]}</span></a></li>)}</ul>
+</nav>

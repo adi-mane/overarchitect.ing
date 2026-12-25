@@ -1,0 +1,10 @@
+---
+// The request bar on the home page once the building has begun.
+---
+<aside id="bar" aria-label="Requests">
+  <p id="bar-ask" aria-live="polite"></p>
+  <p id="bar-made" class="made" aria-live="polite"></p>
+  <div class="acts"><button type="button" class="grant" data-act="grant">Grant it</button><button type="button" class="quiet" data-act="all">See all of it</button><button type="button" class="quiet" data-act="share" data-n="15">Copy a link to it</button><button type="button" class="quiet back" data-act="back">Go back to what worked</button></div>
+</aside>
+<aside id="guide" aria-label="Tour" hidden><p id="guide-say" aria-live="polite"></p><div class="acts"><button type="button" id="guide-next" class="grant">Next stop</button><button type="button" id="guide-stop" class="quiet">Leave the tour</button></div></aside>
+<p id="measure" aria-live="polite" hidden></p>

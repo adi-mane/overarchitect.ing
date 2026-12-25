@@ -1,9 +1,16 @@
-// Cloudflare settings for overarchitect.ing. A static page: no build step.
+// Cloudflare settings for overarchitect.ing. Astro builds the pages into dist/, then Wrangler uploads them.
 {
   "name": "overarchitecting",
   "compatibility_date": "2026-12-24",
-  "assets": { "directory": "./public" },
+  "build": { "command": "node scripts/build.mjs" },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "force-trailing-slash"
+  },
   "routes": [{ "pattern": "overarchitect.ing", "custom_domain": true }],
   "workers_dev": false,
-  "preview_urls": false
+  "preview_urls": false,
+  // Cloudflare builds pull requests with `wrangler preview`, which needs this block. It can be empty.
+  "previews": {}
 }

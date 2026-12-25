@@ -1,0 +1,10 @@
+---
+// Things that live on roofs. Wide screens only.
+const { side } = Astro.props;
+---
+{side === 'left' ? <svg class="kit" data-n="4" viewBox="0 0 270 170" aria-hidden="true">
+  <path class="wire" d="M40 170 52 104M128 170 116 104M44 150 122 118M124 150 46 118"/><path class="k r" d="M34 104V48H134V104Z"/><path class="ln2" d="M34 66H134M34 86H134M59 48V104M84 48V104M109 48V104"/><path class="k y" d="M24 48 84 10 144 48Z"/>
+  <path class="k w" d="M176 170V96H204V170ZM170 96V84H210V96Z"/><path class="k p" d="M222 170V120H244V170ZM217 120V110H249V120Z"/><g class="puff"><circle cx="190" cy="62" r="11"/><circle cx="202" cy="42" r="8"/><circle cx="196" cy="22" r="5"/></g></svg>
+ : <svg class="kit" data-n="6" viewBox="0 0 270 170" aria-hidden="true">
+  <path class="wire" d="M66 170V96M46 170 66 130 86 170"/><path class="k w" d="M22 60A52 52 0 0 0 108 100Z"/><path class="wire" d="M66 80 98 46"/><circle class="k r" cx="100" cy="44" r="8"/>
+  <path class="wire" d="M170 170V14M150 34H190M144 54H196M138 74H202"/><path class="k y" d="M218 170V122H258V170Z"/><path class="ln2" d="M218 138H258M218 154H258"/></svg>}

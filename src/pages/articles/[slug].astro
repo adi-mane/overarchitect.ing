@@ -1,0 +1,46 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Facade from '../../components/Facade.astro';
+import { list as get, overkill } from '../../data/list';
+import Paige from '../../figures/Paige.astro';
+import Sonnenberg from '../../figures/Sonnenberg.astro';
+import Clock from '../../figures/Clock.astro';
+import Berlin from '../../figures/Berlin.astro';
+import Lock from '../../figures/Lock.astro';
+export async function getStaticPaths() {
+  const all = await get();
+  return all.map((a, i) => ({ params: { slug: a.id }, props: { a, next: all[(i + 1) % all.length] } }));
+}
+const { a, next } = Astro.props;
+const { Content, headings } = await render(a);
+const d = a.data, o = overkill(d.overkill);
+const figs: Record<string, any> = { 'the-paige-compositor': Paige, 'the-sonnenberg-shelter': Sonnenberg, 'the-clock-of-the-long-now': Clock, 'berlins-airport': Berlin, 'a-lock-you-can-hold': Lock };
+const Fig = figs[a.id];
+const remarks: Record<string, string> = { 'the-paige-compositor': 'I have 24 parts. I feel much better.', 'the-sonnenberg-shelter': 'I am always open. It is a kind of safety.', 'the-clock-of-the-long-now': 'I also expect to be here in the year 12000. Nobody has asked me to.', 'berlins-airport': 'Smoke goes up. I have watched it.', 'a-lock-you-can-hold': 'I would like to be more like the ball.' };
+const names: Record<string, string> = { parts: 'Parts', precision: 'Precision', dependencies: 'Dependencies', ceremony: 'Ceremony', cost: 'Cost' };
+const facts: { label: string; value: string; url?: string }[] = d.facts ?? [{ label: 'Moving parts', value: d.parts }, { label: 'Budget', value: d.budget }, { label: 'Ready by', value: d.readyBy }, { label: 'People involved', value: d.people }];
+const won = d.verdict === 'Masterstroke';
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description, datePublished: d.published.toISOString().slice(0, 10), author: { '@type': 'Person', name: 'Aditya Mane' } });
+---
+<Base title={`${d.title}. overarchitect.ing`} description={d.description}>
+  <script is:inline type="application/ld+json" set:html={ld} />
+  <Facade article={a} toc={headings.filter((h) => h.depth === 2)} remark={remarks[a.id]}>
+    <article>
+      <p class="true">A true story. <a href="#sources">Sources</a></p>
+      <h1>{d.title}</h1>
+      <p class="lede">{d.description}</p>
+      <p class="goal"><span>The goal.</span> {d.goal}</p>
+      <Fig />
+      <dl class="four">{facts.map((f) => <div><dt>{f.label}</dt><dd>{f.url ? <a href={f.url}>{f.value}</a> : f.value}</dd></div>)}</dl>
+      <div class="prose"><Content /></div>
+      <section class="scores" aria-label="Scores">
+        <div class="two"><p><b>{o}</b><span>Overkill, of 25</span></p><p><b>{d.payoff}</b><span>Payoff, of 10</span></p><p class="v"><b>{d.verdict}</b><span>The verdict</span></p></div>
+        <dl>{Object.entries(d.overkill).map(([k, v]) => <div><dt>{names[k]}</dt><dd><span class="hide">{v} of 5</span>{[1, 2, 3, 4, 5].map((i) => <i class={i <= v ? 'on' : ''} aria-hidden="true"></i>)}</dd></div>)}</dl>
+      </section>
+      <aside class="red" aria-label="Alternative considered"><h2>Alternative considered.</h2><p>{d.alternative}</p><p class="stamp">{won ? 'Not rejected. It works.' : 'Rejected. It would have worked.'}</p></aside>
+      <section class="src" id="sources"><h2>Sources</h2><ol>{d.sources.map((s) => <li><a href={s.url}>{s.name}</a></li>)}</ol></section>
+      <p class="next"><span>Next</span> <a href={`/articles/${next.id}/`}>{next.data.title}</a></p>
+    </article>
+  </Facade>
+</Base>

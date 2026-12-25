@@ -1,0 +1,17 @@
+---
+const { small = false } = Astro.props;
+const cx = 150, cy = 170, R = 108, r = 50;
+const joints = [18, 42, 66, 114, 138, 162].map((d) => { const a = (d * Math.PI) / 180; return `M${cx + r * Math.cos(a)} ${cy - r * Math.sin(a)}L${cx + R * Math.cos(a)} ${cy - R * Math.sin(a)}`; }).join('');
+---
+<svg class="archie-art" viewBox={'0 10 344 326'} role="img" aria-label="Archie, a brick arch with two eyes, a keystone for a nose, a hard hat and boots">
+  <g class="arm-l"><path class="limb" d="M50 214Q8 214 16 168"/><circle class="k y" cx="17" cy="158" r="13"/></g>
+  <path class="k r" d={`M${cx - R} 306V${cy}A${R} ${R} 0 0 1 ${cx + R} ${cy}V306H${cx + r}V${cy}A${r} ${r} 0 0 0 ${cx - r} ${cy}V306Z`}/>
+  <path class="ln2" d={`${joints}M42 204H100M42 238H100M42 272H100M200 204H258M200 238H258M200 272H258M71 170V204M71 238V272M229 170V204M229 238V272`}/>
+  <g class="arm-r"><path class="limb" d="M256 214Q288 218 296 196"/><path class="k w" d="M268 128 324 120 334 190 278 198Z"/><path class="ln2" d="M280 142 314 137M282 155 316 150M284 168 318 163M286 181 306 178"/><circle class="k y" cx="294" cy="198" r="12"/></g>
+  <path class="k p" d="M134 66H166L160 126H140Z"/>
+  <g class="k w"><circle cx="110" cy="104" r="20"/><circle cx="190" cy="104" r="20"/></g>
+  <g class="pupil"><circle cx="110" cy="104" r="8"/><circle cx="190" cy="104" r="8"/></g>
+  <path class="mouth" d="M122 140Q150 162 178 140"/>
+  <path class="k y" d="M92 60A58 46 0 0 1 208 60Z"/><path class="k y" d="M78 60H222V72H78Z"/><path class="k y" d="M140 16H160V60H140Z"/>
+  <g class="k b"><path d="M26 334V318Q26 304 42 304H102V334Z"/><path d="M198 334V304H258Q274 304 274 318V334Z"/></g>
+</svg>

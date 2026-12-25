@@ -1,0 +1,14 @@
+---
+const finds = [
+  '<g transform="rotate(14 40 40)"><path class="k w" d="M16 74V34A24 24 0 0 1 64 34V74Z"/><path class="k n" d="M26 66V40H36V66ZM44 66V40H54V66Z"/><path class="ln2" d="M16 50 30 58 24 74"/></g>',
+  '<g transform="rotate(-9 40 40)"><path class="k w" d="M8 72V44A32 32 0 0 1 72 44V72H54V44A14 14 0 0 0 26 44V72Z"/><circle cx="29" cy="28" r="6"/><circle cx="51" cy="28" r="6"/><path class="ln2" d="M37 40H43M8 58H26M54 58H72"/></g>',
+  '<circle class="k w" cx="40" cy="42" r="30"/><path class="ln2" d="M40 42 22 26M40 16V22M66 42H60M40 68V62M14 42H20"/><path class="ln2" d="M52 16 44 32 56 40"/>',
+  '<path class="k w" d="M10 34 52 14V62L10 48Z"/><path class="k w" d="M18 52H32L38 72H24Z"/><path class="ln2" d="M60 26 70 20M62 38H74M60 50 70 56"/>', ''];
+const notes = ['Found: the first door.', 'Found: an earlier Archie.', 'Found: a dial, reading four.', 'Found: some news.', ''];
+const layers = [['y', 'Yellow', 'Chosen by finance, as it was already paid for.'], ['p', 'Pink', 'Chosen by whoever spoke last.'], ['g', 'Green', 'Chosen because the dashboard had to be some colour.'], ['r', 'Red', 'Chosen as a warning, and then as a colour.'], ['b', 'Blue', 'Chosen by a vote between two blues.']];
+---
+<section class="part strata" data-n="3" id="p3" aria-label="The colours">
+  <h2 class="hide">The five colours</h2>
+  <ul>{layers.map(([c, t, w], i) => <li class={`lay ${c}`}><svg class="edge" viewBox="0 0 600 26" preserveAspectRatio="none" aria-hidden="true"><path d={i % 2 ? 'M0 26V12Q80 -4 170 12T340 10T500 14T600 8V26Z' : 'M0 26V8Q100 22 200 9T390 13T600 12V26Z'}/><path class="top" d={i % 2 ? 'M0 12Q80 -4 170 12T340 10T500 14T600 8' : 'M0 8Q100 22 200 9T390 13T600 12'}/></svg><p><b>{t}</b> <span>{w}</span>{notes[i] && <em>{notes[i]}</em>}</p>{finds[i] && <svg class="find" viewBox="0 0 80 80" aria-hidden="true" set:html={finds[i]} />}
+    {i === 4 && <a class="buried" href="/articles/a-lock-you-can-hold/" aria-label="A small ball, buried. It was here first."><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M4 12Q16 18 28 12"/></svg></a>}</li>)}</ul>
+</section>

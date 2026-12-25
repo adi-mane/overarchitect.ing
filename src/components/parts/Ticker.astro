@@ -1,0 +1,7 @@
+---
+const news = ['There are five articles', 'There were five articles yesterday', 'The door marked Lock remains a door', 'The target for links has been met again', 'Archie has been reminded that he is an arch', 'There is no further news'];
+---
+<section class="part ticker" data-n="9" id="p9" aria-label="News">
+  <div class="led"><p class="run">{[0, 1].map((k) => <span aria-hidden={k ? 'true' : undefined}>{news.map((x) => <>{x}<b aria-hidden="true"> ● </b></>)}</span>)}</p></div>
+  <button type="button" class="pause" aria-pressed="false" aria-label="Pause the news">Pause</button>
+</section>

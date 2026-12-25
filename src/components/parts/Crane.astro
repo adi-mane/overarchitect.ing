@@ -1,0 +1,15 @@
+---
+let lat = ''; for (let x = 330; x < 850; x += 40) lat += `M${x} 74 ${x + 20} 44 ${x + 40} 74`;
+let mast = ''; for (let y = 96; y < 286; y += 38) mast += `M288 ${y} 332 ${y + 38}M332 ${y} 288 ${y + 38}`;
+---
+<section class="part crane" data-n="15" id="p15" aria-label="Simplicity">
+  <svg class="art" viewBox="0 0 900 330" role="img" aria-label="A crane lowering a very large crate marked Simplicity on to the roof">
+    <g class="wire"><path d={mast}/><path d="M288 74V290M332 74V290M288 290 250 322M332 290 370 322"/><path d={lat}/><path d="M150 74H880M340 44H850L880 74M160 74 310 6 850 44M310 6V44"/></g>
+    <path class="k y" d="M236 318H384V330H236Z"/>
+    <path class="k g" d="M152 78H222V138H152Z"/><path class="ln2" d="M152 98H222M152 118H222"/>
+    <path class="k y" d="M282 40H338V98H282Z"/><path class="k w" d="M292 50H328V74H292Z"/>
+    <g class="swing"><path class="wire" d="M640 74V122M640 122 430 172M640 122 850 172"/><circle class="k r" cx="640" cy="120" r="11"/>
+      <path class="k b" d="M408 172H872V296H408Z"/><path class="k n" d="M422 186H858V282H422Z" style="stroke:var(--onb)"/>
+      <text x="640" y="240" text-anchor="middle" textLength="396" lengthAdjust="spacingAndGlyphs" class="heavy onb" font-size="50">SIMPLICITY</text><text x="640" y="273" text-anchor="middle" class="sg onb" font-size="31" style="font-stretch:74%">Handle with care. 1 of 9.</text></g>
+  </svg>
+</section>

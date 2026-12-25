@@ -1,0 +1,11 @@
+---
+const gauges = [['Links', '5'], ['Working', '5'], ['Target', '5']];
+---
+<section class="part dash" data-n="4" id="p4" aria-label="Dashboard">
+  <h2>How it is doing</h2>
+  <div class="gauges">{gauges.map(([t, v], i) => <figure><svg viewBox="0 0 100 74" aria-hidden="true"><path class="k w" d="M6 66A44 44 0 0 1 94 66Z"/>
+    {[0, 1, 2, 3, 4, 5].map((k) => { const a = Math.PI * (1 - k / 5); return <path class="tk" d={`M${50 + 36 * Math.cos(a)} ${66 - 36 * Math.sin(a)}L${50 + 42 * Math.cos(a)} ${66 - 42 * Math.sin(a)}`}/>; })}
+    <text x="17" y="60" font-size="11" class="sg">0</text><text x="76" y="60" font-size="11" class="sg">5</text><g class="needle" style={`--d:${i * .4}s`}><path d="M50 62 84 66 50 70Z"/></g><circle cx="50" cy="66" r="6"/></svg><figcaption>{t} <b>{v}</b></figcaption></figure>)}</div>
+  <p class="trend-t">Links, by quarter</p><svg class="trend" viewBox="0 0 260 96" role="img" aria-label="A chart of the number of links over time. It is a level line at five."><rect class="k w" x="2" y="2" width="256" height="92"/><path class="grid" d="M30 14H258M30 31H258M30 65H258M30 82H258M68 2V94M106 2V94M144 2V94M182 2V94M220 2V94"/><path class="ln2" d="M30 2V94"/><path class="flat" pathLength="1" d="M31 48H250"/><g class="k r"><circle cx="68" cy="48" r="5"/><circle cx="106" cy="48" r="5"/><circle cx="144" cy="48" r="5"/><circle cx="182" cy="48" r="5"/><circle cx="220" cy="48" r="5"/></g><text x="16" y="19" text-anchor="middle" font-size="14" class="sg">6</text><text x="16" y="53" text-anchor="middle" font-size="14" class="sg">5</text><text x="16" y="87" text-anchor="middle" font-size="14" class="sg">4</text></svg>
+  <p>Links since records began. Steady growth of nought.</p>
+</section>

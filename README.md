@@ -1,21 +1,25 @@
 # overarchitect.ing
 
-Simple things, made unreasonably complicated. Live at [overarchitect.ing](https://overarchitect.ing).
+True stories of simple things, made unreasonably complicated. Live at [overarchitect.ing](https://overarchitect.ing).
 
-## Add a part
+The front page starts as a plain page with five links. Each reasonable request makes it bigger. There are fifteen.
+Then you can go back to what worked.
 
-Every joke is one line in the `PARTS` list in `public/index.html`:
+## Run it
 
-```js
-['Emergency stop', 'Starts a meeting.'],
+Needs Node 22.23.4 or newer.
+
+```sh
+npm install
+npm run dev
 ```
 
-The first bit is the part, the second is why it's "needed". `{x}` becomes whatever the visitor typed, such as "make tea".
+## Where things are
 
-1. Fork this repo and add your line.
-2. Open `public/index.html` in a browser to try it.
-3. Send a pull request.
+- `src/content/articles/`: the stories, one Markdown file each, with their scores and sources.
+- `src/pages/`: the pages.
+- `public/`: files served as they are.
 
-Keep it short and kind: no real people, no real companies.
+## Publishing
 
-Changes go live when they are merged into `main`.
+Merging into `main` publishes the site. Cloudflare runs Wrangler, which builds the pages into `dist/` and uploads them.
